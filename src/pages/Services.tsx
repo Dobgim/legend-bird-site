@@ -18,7 +18,7 @@ export default function Services() {
       <PageHero eyebrow="Services" title="Expert care for every kind of bird." image="photo-1549608276-5786777e6587" text="Vets, builders, hatchery staff and consultants — one team that knows birds inside out." />
 
       <section className="bg-cream py-28 text-ink">
-        <div className="container-x grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid-cols-1 container-x grid gap-8 md:grid-cols-2 lg:grid-cols-3">
           {services.map((s, i) => {
             const Icon = serviceIcons[s.icon]
             return (
@@ -44,7 +44,7 @@ export default function Services() {
       <section className="bg-ink py-28">
         <div className="container-x">
           <Heading center eyebrow="Care plans" title="Ongoing care, one simple price." text="Cancel any time. Every plan includes our keeper hotline." />
-          <div className="mt-16 grid items-center gap-6 lg:grid-cols-3">
+          <div className="grid-cols-1 mt-16 grid items-center gap-6 lg:grid-cols-3">
             {plans.map((p, i) => (
               <Reveal key={p.name} delay={i * 0.1}>
                 <div className={`relative rounded-3xl p-9 ${p.featured ? 'bg-amber text-ink lg:scale-105 lg:py-12' : 'border border-white/10 bg-moss'}`}>

@@ -26,7 +26,7 @@ export default function Species() {
             ))}
           </div>
 
-          <motion.div layout className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          <motion.div layout className="grid-cols-1 mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             <AnimatePresence mode="popLayout">
               {list.map((s) => {
                 const open = flipped === s.slug

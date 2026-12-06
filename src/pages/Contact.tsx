@@ -29,7 +29,7 @@ export default function Contact() {
 
       <section className="bg-cream py-24 text-ink">
         <div className="container-x">
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid-cols-1 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {cards.map((c, i) => (
               <Reveal key={c.t} delay={i * 0.08}>
                 <a href={c.href} target={c.href.startsWith('http') ? '_blank' : undefined} rel="noreferrer" className="group block h-full rounded-3xl bg-white p-7 transition duration-500 hover:-translate-y-1.5 hover:bg-ink hover:text-cream">
@@ -41,7 +41,7 @@ export default function Contact() {
             ))}
           </div>
 
-          <div className="mt-16 grid gap-10 lg:grid-cols-[1.3fr_1fr]">
+          <div className="grid-cols-1 mt-16 grid gap-10 lg:grid-cols-[1.3fr_1fr]">
             <Reveal>
               <div className="rounded-3xl bg-white p-8 sm:p-10">
                 {sent ? (
@@ -52,7 +52,7 @@ export default function Contact() {
                     <button onClick={() => setSent(false)} className="mt-6 text-sm font-semibold underline underline-offset-4">Send another</button>
                   </motion.div>
                 ) : (
-                  <form onSubmit={submit} className="grid gap-4 sm:grid-cols-2">
+                  <form onSubmit={submit} className="grid-cols-1 grid gap-4 sm:grid-cols-2">
                     <h2 className="h-display text-3xl sm:col-span-2">Send us a message</h2>
                     <input required name="name" placeholder="Your name" autoComplete="name" className="field" />
                     <input required name="email" type="email" placeholder="Email" autoComplete="email" className="field" />

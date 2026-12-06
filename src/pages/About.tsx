@@ -38,7 +38,7 @@ export default function About() {
       <PageHero eyebrow="About us" title="Fifteen years of feathers, family and early mornings." image="photo-1667504485890-ec335b29b5a6" text="We’re a family farm, hatchery and avian clinic — built on the belief that well-kept birds make for happier keepers." />
 
       <section className="bg-cream py-28 text-ink">
-        <div className="container-x grid items-center gap-14 lg:grid-cols-2">
+        <div className="grid-cols-1 container-x grid items-center gap-14 lg:grid-cols-2">
           <div>
             <Heading light eyebrow="Who we are" title="Small farm roots. Serious bird care." />
             <Reveal delay={0.2}>
@@ -59,7 +59,7 @@ export default function About() {
         <div className="container-x grid grid-cols-2 gap-10 lg:grid-cols-4">
           {stats.map((s, i) => (
             <Reveal key={s.label} delay={i * 0.08} className="border-l border-white/10 pl-6">
-              <p className="h-display text-5xl text-amber sm:text-6xl"><Counter value={s.value} suffix={s.suffix} /></p>
+              <p className="h-display text-4xl text-amber sm:text-6xl"><Counter value={s.value} suffix={s.suffix} /></p>
               <p className="mt-2 text-sm text-cream/55">{s.label}</p>
             </Reveal>
           ))}
@@ -87,7 +87,7 @@ export default function About() {
       <section className="bg-cream py-28 text-ink">
         <div className="container-x">
           <Heading light eyebrow="What we stand for" title="Four promises we keep." />
-          <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid-cols-1 mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {values.map((v, i) => (
               <Reveal key={v.t} delay={i * 0.08}>
                 <div className="h-full rounded-3xl bg-white p-8 transition duration-500 hover:-translate-y-2 hover:shadow-xl">
@@ -104,7 +104,7 @@ export default function About() {
       <section className="bg-ink py-28">
         <div className="container-x">
           <Heading eyebrow="The team" title="The people behind the feathers." />
-          <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid-cols-1 mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {team.map((m, i) => (
               <Reveal key={m.n} delay={i * 0.08}>
                 <div className="group relative aspect-[3/4] overflow-hidden rounded-3xl">

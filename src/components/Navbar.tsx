@@ -129,7 +129,7 @@ export default function Navbar() {
               {[nav[0], ...menu, { to: '/faq', label: 'FAQ' }, { to: '/book', label: 'Book a visit' }].map((n, i) => (
                 <motion.div key={n.to} initial={{ opacity: 0, x: 40 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.15 + i * 0.05, duration: 0.6, ease: [0.16, 1, 0.3, 1] }}>
                   <NavLink to={n.to} className={({ isActive }) => `h-display flex items-baseline gap-4 py-2 text-4xl ${isActive ? 'text-amber' : 'text-cream'}`}>
-                    <span className="font-sans text-xs text-cream/40">0{i + 1}</span>
+                    <span className="font-sans text-xs text-cream/40">{String(i + 1).padStart(2, '0')}</span>
                     {n.label}
                   </NavLink>
                 </motion.div>

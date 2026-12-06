@@ -17,12 +17,12 @@ export default function ServiceDetail() {
     <>
       <PageHero eyebrow="Service" title={s.title} image={s.image} text={s.excerpt} />
       <section className="bg-cream py-24 text-ink">
-        <div className="container-x grid gap-14 lg:grid-cols-[1.4fr_1fr]">
+        <div className="grid-cols-1 container-x grid gap-14 lg:grid-cols-[1.4fr_1fr]">
           <Reveal>
             <span className="grid size-16 place-items-center rounded-2xl bg-ink text-amber"><Icon className="size-7" /></span>
             <div className="mt-8 space-y-5 text-lg leading-relaxed text-ink/75">{s.body.map((p) => <p key={p}>{p}</p>)}</div>
             <h2 className="h-display mt-12 text-3xl">What’s included</h2>
-            <ul className="mt-6 grid gap-3 sm:grid-cols-2">
+            <ul className="grid-cols-1 mt-6 grid gap-3 sm:grid-cols-2">
               {s.includes.map((it) => (
                 <li key={it} className="flex items-center gap-3 rounded-2xl bg-white p-4"><span className="grid size-7 shrink-0 place-items-center rounded-full bg-leaf/30"><Check className="size-4 text-ink" /></span>{it}</li>
               ))}
@@ -44,7 +44,7 @@ export default function ServiceDetail() {
       <section className="bg-sand py-24 text-ink">
         <div className="container-x">
           <h2 className="h-display text-4xl">Other services</h2>
-          <div className="mt-10 grid gap-6 md:grid-cols-3">
+          <div className="grid-cols-1 mt-10 grid gap-6 md:grid-cols-3">
             {others.map((o) => (
               <Link key={o.slug} to={`/services/${o.slug}`} className="group relative aspect-[4/3] overflow-hidden rounded-3xl">
                 <Img id={o.image} alt={o.title} ratio={0.75} widths={[500, 800]} sizes="33vw" className="h-full w-full object-cover duration-[1.2s] group-hover:scale-110" />

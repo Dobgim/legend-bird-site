@@ -64,7 +64,7 @@ export default function Shop() {
 
           <p className="mt-8 text-sm text-ink/50">{list.length} {list.length === 1 ? 'product' : 'products'}{category ? ` in ${category}` : ''}</p>
 
-          <motion.div layout className="mt-6 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
+          <motion.div layout className="grid-cols-1 mt-6 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
             <AnimatePresence mode="popLayout">
               {list.map((p, i) => (
                 <motion.div key={p.slug} layout exit={{ opacity: 0, scale: 0.9 }} transition={{ duration: 0.3 }}>

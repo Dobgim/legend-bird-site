@@ -31,7 +31,7 @@ export default function Product() {
             <span className="text-ink">{p.name}</span>
           </nav>
 
-          <div className="mt-8 grid gap-12 lg:grid-cols-2">
+          <div className="grid-cols-1 mt-8 grid gap-12 lg:grid-cols-2">
             {/* Gallery */}
             <div className="flex flex-col-reverse gap-4 sm:flex-row">
               <div className="flex gap-3 sm:flex-col">
@@ -78,7 +78,7 @@ export default function Product() {
               </div>
               <Link to="/checkout" onClick={() => add(p.slug, qty, false)} className="mt-3 block rounded-full bg-amber py-4 text-center font-semibold transition hover:bg-amber-soft">Buy it now</Link>
 
-              <ul className="mt-8 grid gap-3 rounded-2xl bg-white p-5 text-sm sm:grid-cols-3">
+              <ul className="grid-cols-1 mt-8 grid gap-3 rounded-2xl bg-white p-5 text-sm sm:grid-cols-3">
                 <li className="flex items-center gap-2"><Truck className="size-4 text-ember" />Free over $150</li>
                 <li className="flex items-center gap-2"><ShieldCheck className="size-4 text-ember" />7-day guarantee</li>
                 <li className="flex items-center gap-2"><RotateCcw className="size-4 text-ember" />Easy returns</li>
@@ -99,7 +99,7 @@ export default function Product() {
                     {tab === 'details' && (
                       <>
                         <p className="leading-relaxed">{p.description}</p>
-                        <ul className="mt-5 grid gap-2 sm:grid-cols-2">{p.features.map((f) => <li key={f} className="flex gap-2"><Check className="mt-0.5 size-4 shrink-0 text-leaf" />{f}</li>)}</ul>
+                        <ul className="grid-cols-1 mt-5 grid gap-2 sm:grid-cols-2">{p.features.map((f) => <li key={f} className="flex gap-2"><Check className="mt-0.5 size-4 shrink-0 text-leaf" />{f}</li>)}</ul>
                       </>
                     )}
                     {tab === 'delivery' && <p className="leading-relaxed">Supplies ship within 1–2 working days. Live birds are delivered by our own drivers in ventilated carriers on scheduled days within 150 km — we’ll call to arrange a time. Pay securely with PayPal, Zelle, Chime or a Plumora gift card.</p>}
@@ -121,7 +121,7 @@ export default function Product() {
       <section className="bg-sand py-24 text-ink">
         <div className="container-x">
           <Reveal><h2 className="h-display text-4xl">You may also like</h2></Reveal>
-          <div className="mt-10 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid-cols-1 mt-10 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
             {related.map((r, i) => <ProductCard key={r.slug} p={r} i={i} />)}
           </div>
         </div>

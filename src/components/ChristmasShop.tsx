@@ -24,7 +24,7 @@ export default function ChristmasShop() {
       <div className="absolute inset-0 bg-gradient-to-t from-ink via-transparent to-ink/60" />
       <Snowfall density={0.9} />
 
-      <div className="container-x relative grid items-center gap-16 lg:grid-cols-[1.05fr_1fr]">
+      <div className="grid-cols-1 container-x relative grid items-center gap-16 lg:grid-cols-[1.05fr_1fr]">
         <div>
           <Reveal><span className="eyebrow text-amber-soft">The Christmas Shop</span></Reveal>
           <h2 className="h-display relative mt-14 text-5xl leading-[1] sm:text-7xl">

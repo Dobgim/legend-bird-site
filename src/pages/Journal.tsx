@@ -13,7 +13,7 @@ export default function Journal() {
       <section className="bg-cream py-24 text-ink">
         <div className="container-x">
           <Reveal>
-            <Link to={`/journal/${lead.slug}`} className="group grid items-center gap-10 lg:grid-cols-2">
+            <Link to={`/journal/${lead.slug}`} className="grid-cols-1 group grid items-center gap-10 lg:grid-cols-2">
               <div className="aspect-[4/3] overflow-hidden rounded-3xl">
                 <Img id={lead.image} alt={lead.title} ratio={0.75} widths={[600, 1000]} sizes="(min-width:1024px) 50vw, 100vw" className="h-full w-full object-cover duration-[1.2s] group-hover:scale-105" />
               </div>
@@ -26,7 +26,7 @@ export default function Journal() {
               </div>
             </Link>
           </Reveal>
-          <div className="mt-20 grid gap-10 md:grid-cols-3">
+          <div className="grid-cols-1 mt-20 grid gap-10 md:grid-cols-3">
             {rest.map((p, i) => (
               <Reveal key={p.slug} delay={i * 0.1}>
                 <Link to={`/journal/${p.slug}`} className="group block">

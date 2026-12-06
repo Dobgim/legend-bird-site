@@ -113,7 +113,7 @@ function Intro() {
   const y2 = useTransform(scrollYProgress, [0, 1], [-40, 60])
   return (
     <section ref={ref} className="relative overflow-hidden bg-ink py-28 sm:py-36">
-      <div className="container-x grid items-center gap-16 lg:grid-cols-2">
+      <div className="grid-cols-1 container-x grid items-center gap-16 lg:grid-cols-2">
         <div className="relative h-[520px] sm:h-[600px]">
           <motion.div style={{ y: y1 }} className="absolute top-0 left-0 h-[78%] w-[68%] overflow-hidden rounded-3xl">
             <Img id="photo-1618346146499-5a503b5e4893" alt="Hens foraging on pasture" sizes="(min-width:1024px) 34vw, 70vw" className="h-full w-full object-cover" />
@@ -134,7 +134,7 @@ function Intro() {
           <div className="mt-10 grid grid-cols-2 gap-x-8 gap-y-10">
             {stats.map((s, i) => (
               <Reveal key={s.label} delay={i * 0.08}>
-                <p className="h-display text-5xl text-amber"><Counter value={s.value} suffix={s.suffix} /></p>
+                <p className="h-display text-4xl text-amber sm:text-5xl"><Counter value={s.value} suffix={s.suffix} /></p>
                 <p className="mt-2 text-sm text-cream/55">{s.label}</p>
               </Reveal>
             ))}
@@ -154,7 +154,7 @@ function Categories() {
           <Heading light eyebrow="Shop by category" title="Everything a bird could need." />
           <Reveal><Link to="/shop" className="group inline-flex items-center gap-2 font-semibold">View the full shop <ArrowUpRight className="size-4 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" /></Link></Reveal>
         </div>
-        <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid-cols-1 mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {categories.slice(0, 6).map((c, i) => (
             <Reveal key={c.name} delay={(i % 3) * 0.08}>
               <Link to={`/shop?category=${encodeURIComponent(c.name)}`} className="group relative block aspect-[4/3] overflow-hidden rounded-3xl bg-ink">
@@ -193,7 +193,7 @@ function Featured() {
             </button>
           ))}
         </div>
-        <motion.div layout className="mt-12 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
+        <motion.div layout className="grid-cols-1 mt-12 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
           {list.map((p, i) => <ProductCard key={p.slug} p={p} i={i} />)}
         </motion.div>
         <div className="mt-14 text-center"><Button to="/shop" variant="dark">Shop all {products.length} products</Button></div>
@@ -240,7 +240,7 @@ function ServicesList() {
   const [active, setActive] = useState(0)
   return (
     <section className="relative overflow-hidden bg-night py-28 sm:py-36">
-      <div className="container-x grid gap-16 lg:grid-cols-[1fr_1.1fr]">
+      <div className="grid-cols-1 container-x grid gap-16 lg:grid-cols-[1fr_1.1fr]">
         <div className="lg:sticky lg:top-28 lg:self-start">
           <Heading eyebrow="What we do" title="Care that goes beyond the coop." text="Six services, one standard: we treat every bird as if it were our own." />
           <div className="relative mt-10 hidden aspect-[4/3] overflow-hidden rounded-3xl lg:block">
@@ -285,7 +285,7 @@ function Why() {
   ]
   return (
     <section className="bg-cream py-24 text-ink">
-      <div className="container-x grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid-cols-1 container-x grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
         {items.map((it, i) => (
           <Reveal key={it.title} delay={i * 0.08}>
             <div className="group h-full rounded-3xl border border-ink/10 bg-white/60 p-7 transition duration-500 hover:-translate-y-2 hover:bg-white hover:shadow-[0_30px_60px_-30px_rgba(0,0,0,.35)]">
@@ -311,7 +311,7 @@ function Process() {
     <section className="relative overflow-hidden bg-ink py-28 sm:py-32">
       <div className="container-x">
         <Heading center eyebrow="How it works" title="From our farm to your flock in four steps." />
-        <div className="relative mt-20 grid gap-12 md:grid-cols-4 md:gap-6">
+        <div className="grid-cols-1 relative mt-20 grid gap-12 md:grid-cols-4 md:gap-6">
           <motion.div initial={{ scaleX: 0 }} whileInView={{ scaleX: 1 }} viewport={{ once: true }} transition={{ duration: 1.6, ease: [0.16, 1, 0.3, 1] }} className="absolute top-7 right-[12%] left-[12%] hidden h-px origin-left bg-gradient-to-r from-amber via-amber/40 to-amber md:block" />
           {steps.map((s, i) => (
             <Reveal key={s.n} delay={0.2 + i * 0.15} className="relative text-center">
@@ -399,7 +399,7 @@ function Journal() {
           <Heading light eyebrow="The journal" title="Notes from the keepers." />
           <Reveal><Link to="/journal" className="group inline-flex items-center gap-2 font-semibold">All articles <ArrowUpRight className="size-4" /></Link></Reveal>
         </div>
-        <div className="mt-14 grid gap-8 md:grid-cols-3">
+        <div className="grid-cols-1 mt-14 grid gap-8 md:grid-cols-3">
           {posts.slice(0, 3).map((p, i) => (
             <Reveal key={p.slug} delay={i * 0.1}>
               <Link to={`/journal/${p.slug}`} className="group block">

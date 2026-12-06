@@ -28,26 +28,26 @@ export default function Cart() {
               <Link to="/shop" className="mt-6 inline-flex rounded-full bg-ink px-7 py-3.5 font-semibold text-cream transition hover:bg-moss">Start shopping</Link>
             </div>
           ) : (
-            <div className="mt-10 grid gap-10 lg:grid-cols-[1fr_380px]">
+            <div className="grid-cols-1 mt-10 grid gap-10 lg:grid-cols-[minmax(0,1fr)_380px]">
               <div>
-                <ul className="divide-y divide-ink/10 rounded-3xl bg-white px-6">
+                <ul className="divide-y divide-ink/10 rounded-3xl bg-white px-4 sm:px-6">
                   <AnimatePresence initial={false}>
                     {lines.map((l) => (
-                      <motion.li key={l.slug} layout exit={{ opacity: 0, height: 0 }} className="flex gap-5 py-6">
-                        <Link to={`/shop/${l.slug}`} className="size-24 shrink-0 overflow-hidden rounded-2xl bg-sand sm:size-28">
+                      <motion.li key={l.slug} layout exit={{ opacity: 0, height: 0 }} className="flex gap-3 py-5 sm:gap-5 sm:py-6">
+                        <Link to={`/shop/${l.slug}`} className="size-20 shrink-0 overflow-hidden rounded-2xl bg-sand sm:size-28">
                           <Img id={l.product.images[0]} alt={l.product.name} ratio={1} widths={[240]} sizes="112px" className="h-full w-full object-cover" />
                         </Link>
-                        <div className="flex flex-1 flex-col">
+                        <div className="flex min-w-0 flex-1 flex-col">
                           <div className="flex justify-between gap-3">
-                            <div>
+                            <div className="min-w-0">
                               <Link to={`/shop/${l.slug}`} className="font-semibold hover:text-ember">{l.product.name}</Link>
                               <p className="text-sm text-ink/50">{money(l.product.price)} · {l.product.unit}</p>
                             </div>
                             <p className="font-semibold">{money(l.total)}</p>
                           </div>
-                          <div className="mt-auto flex items-center justify-between pt-3">
+                          <div className="mt-auto flex flex-wrap items-center justify-between gap-2 pt-3">
                             <QtyStepper slug={l.slug} qty={l.qty} />
-                            <button onClick={() => remove(l.slug)} className="flex items-center gap-1 text-sm text-ink/45 hover:text-ember"><Trash2 className="size-4" />Remove</button>
+                            <button onClick={() => remove(l.slug)} className="flex items-center gap-1 p-1 text-sm text-ink/45 hover:text-ember" aria-label={`Remove ${l.product.name}`}><Trash2 className="size-4" /><span className="hidden sm:inline">Remove</span></button>
                           </div>
                         </div>
                       </motion.li>
@@ -78,7 +78,7 @@ export default function Cart() {
       <section className="bg-sand py-24 text-ink">
         <div className="container-x">
           <h2 className="h-display text-4xl">Popular with our keepers</h2>
-          <div className="mt-10 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">{suggestions.map((p, i) => <ProductCard key={p.slug} p={p} i={i} />)}</div>
+          <div className="grid-cols-1 mt-10 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">{suggestions.map((p, i) => <ProductCard key={p.slug} p={p} i={i} />)}</div>
         </div>
       </section>
     </>

@@ -148,10 +148,11 @@ export default function Checkout() {
 
   return (
     <section className="bg-cream pt-40 pb-24 text-ink">
-      <div className="container-x grid gap-10 lg:grid-cols-[1fr_400px]">
+      <div className="grid-cols-1 container-x grid gap-10 lg:grid-cols-[minmax(0,1fr)_400px]">
         <div>
           <h1 className="h-display text-5xl">Checkout</h1>
           <div className="mt-8"><Stepper step={step} /></div>
+          <p className="mt-3 text-sm font-semibold sm:hidden">Step {step + 1} of 3 · <span className="text-ink/60">{steps[step]}</span></p>
 
           <div className="mt-10 rounded-3xl bg-white p-6 sm:p-9">
             <AnimatePresence mode="wait">
@@ -160,7 +161,7 @@ export default function Checkout() {
                 <motion.form key="s1" {...slide} onSubmit={(e) => { e.preventDefault(); setStep(1) }}>
                   <h2 className="h-display text-3xl">Who’s ordering?</h2>
                   <p className="mt-1 text-sm text-ink/55">We’ll use these to confirm your order and arrange delivery.</p>
-                  <div className="mt-6 grid gap-4 sm:grid-cols-2">
+                  <div className="grid-cols-1 mt-6 grid gap-4 sm:grid-cols-2">
                     <label className="text-sm font-semibold sm:col-span-2">Full name
                       <input required value={details.name} onChange={(e) => setDetails({ ...details, name: e.target.value })} autoComplete="name" placeholder="Jane Doe" className="field mt-2 font-normal" />
                     </label>
@@ -180,7 +181,7 @@ export default function Checkout() {
                 <motion.form key="s2" {...slide} onSubmit={(e) => { e.preventDefault(); if (pay) setStep(2) }}>
                   <h2 className="h-display text-3xl">How would you like to pay?</h2>
                   <p className="mt-1 text-sm text-ink/55">Nothing is charged now. You’ll get payment instructions after placing your order.</p>
-                  <div className="mt-6 grid gap-4 sm:grid-cols-2" role="radiogroup" aria-label="Payment method">
+                  <div className="grid-cols-1 mt-6 grid gap-4 sm:grid-cols-2" role="radiogroup" aria-label="Payment method">
                     {payments.map((p) => {
                       const on = pay === p.id
                       return (
@@ -221,7 +222,7 @@ export default function Checkout() {
               {step === 2 && payment && (
                 <motion.form key="s3" {...slide} onSubmit={placeOrder}>
                   <h2 className="h-display text-3xl">Delivery & review</h2>
-                  <div className="mt-6 grid gap-3 sm:grid-cols-2">
+                  <div className="grid-cols-1 mt-6 grid gap-3 sm:grid-cols-2">
                     {([['delivery', Truck, 'Home delivery', shipping ? `${money(shipping)} · free over $150` : 'Free'], ['pickup', Store, 'Farm pickup', 'Free · Mon–Sat']] as const).map(([v, Icon, label, sub]) => (
                       <button type="button" key={v} onClick={() => setMethod(v)} className={`flex items-center gap-4 rounded-2xl border-2 p-4 text-left transition ${method === v ? 'border-ink bg-sand/40' : 'border-ink/10 hover:border-ink/30'}`}>
                         <Icon className="size-5 text-ember" />
@@ -231,7 +232,7 @@ export default function Checkout() {
                     ))}
                   </div>
                   {method === 'delivery' && (
-                    <div className="mt-4 grid gap-4 sm:grid-cols-2">
+                    <div className="grid-cols-1 mt-4 grid gap-4 sm:grid-cols-2">
                       <input required value={address.street} onChange={(e) => setAddress({ ...address, street: e.target.value })} placeholder="Street address" autoComplete="street-address" className="field sm:col-span-2" />
                       <input required value={address.city} onChange={(e) => setAddress({ ...address, city: e.target.value })} placeholder="Town / city" autoComplete="address-level2" className="field" />
                       <input type="date" value={address.date} onChange={(e) => setAddress({ ...address, date: e.target.value })} className="field" aria-label="Preferred delivery date" />
@@ -239,7 +240,7 @@ export default function Checkout() {
                   )}
                   <textarea value={address.notes} onChange={(e) => setAddress({ ...address, notes: e.target.value })} rows={2} placeholder="Notes for our team (optional)" className="field mt-4" />
 
-                  <dl className="mt-6 grid gap-3 rounded-2xl bg-cream p-5 text-sm sm:grid-cols-2">
+                  <dl className="grid-cols-1 mt-6 grid gap-3 rounded-2xl bg-cream p-5 text-sm sm:grid-cols-2">
                     <div><dt className="text-ink/50">Contact</dt><dd className="font-semibold">{details.name}</dd><dd className="text-ink/65">{details.email} · {details.phone}</dd></div>
                     <div>
                       <dt className="text-ink/50">Payment</dt>

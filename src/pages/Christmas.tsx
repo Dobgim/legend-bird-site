@@ -23,7 +23,7 @@ export default function Christmas() {
           <div className="absolute inset-0 bg-gradient-to-t from-ink via-transparent to-ink/50" />
         </div>
         <Snowfall density={1.2} />
-        <div className="container-x relative grid items-center gap-14 lg:grid-cols-[1.2fr_1fr]">
+        <div className="grid-cols-1 container-x relative grid items-center gap-14 lg:grid-cols-[1.2fr_1fr]">
           <div>
             <motion.span initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.8 }} className="eyebrow text-amber-soft">Christmas at Plumora</motion.span>
             <h1 className="h-display relative mt-16 text-5xl leading-[0.98] sm:text-7xl lg:text-8xl">
@@ -62,7 +62,7 @@ export default function Christmas() {
       <section className="bg-cream py-28 text-ink">
         <div className="container-x">
           <Heading light eyebrow="Gift guide" title="A present for every bird lover." />
-          <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid-cols-1 mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {giftGuide.map((g, i) => (
               <Reveal key={g.title} delay={i * 0.08}>
                 <Link to={g.to} className="group relative block aspect-[3/4] overflow-hidden rounded-3xl">
@@ -84,7 +84,7 @@ export default function Christmas() {
       <section id="collection" className="scroll-mt-24 bg-sand py-28 text-ink">
         <div className="container-x">
           <Heading light center eyebrow="The Christmas collection" title="Wrapped, ribboned and ready to fly." text={`Use code ${christmasPromo.code} at checkout for ${christmasPromo.rate * 100}% off.`} />
-          <div className="mt-14 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid-cols-1 mt-14 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
             {picks.map((p, i) => <ProductCard key={p.slug} p={p} i={i} />)}
           </div>
         </div>
@@ -95,7 +95,7 @@ export default function Christmas() {
         <Snowfall density={0.5} />
         <div className="container-x relative">
           <Heading center eyebrow="Order by" title="Christmas delivery dates." text="Order by these dates and it arrives before Christmas Day." />
-          <div className="relative mt-16 grid gap-6 md:grid-cols-4">
+          <div className="grid-cols-1 relative mt-16 grid gap-6 md:grid-cols-4">
             {deadlines.map((d, i) => (
               <Reveal key={d.date} delay={i * 0.1}>
                 <div className="h-full rounded-3xl border border-white/10 bg-moss p-7 transition duration-500 hover:-translate-y-2 hover:border-amber/40">

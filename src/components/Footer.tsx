@@ -12,7 +12,7 @@ export default function Footer() {
     <footer className="relative overflow-hidden border-t border-white/5 bg-night pt-16">
       <Marquee items={['Poultry', 'Pet birds', 'Wild birds', 'Hatchery', 'Avian vets', 'Coops & aviaries']} className="text-cream/10" />
 
-      <div className="container-x mt-16 grid gap-12 pb-14 md:grid-cols-2 lg:grid-cols-12">
+      <div className="grid-cols-1 container-x mt-16 grid gap-12 pb-14 md:grid-cols-2 lg:grid-cols-12">
         <div className="lg:col-span-4">
           <Logo />
           <p className="mt-5 max-w-sm text-sm leading-relaxed text-cream/55">

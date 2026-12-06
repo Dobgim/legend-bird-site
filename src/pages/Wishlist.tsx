@@ -28,7 +28,7 @@ export default function Wishlist() {
             <Link to="/shop" className="mt-6 inline-flex rounded-full bg-ink px-7 py-3.5 font-semibold text-cream">Explore the shop</Link>
           </div>
         ) : (
-          <div className="mt-12 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">{items.map((p, i) => <ProductCard key={p.slug} p={p} i={i} />)}</div>
+          <div className="grid-cols-1 mt-12 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">{items.map((p, i) => <ProductCard key={p.slug} p={p} i={i} />)}</div>
         )}
       </div>
     </section>

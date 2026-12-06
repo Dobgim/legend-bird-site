@@ -50,7 +50,7 @@ export default function Book() {
               ) : step === 0 ? (
                 <motion.div key="s0" initial={{ opacity: 0, x: 30 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -30 }}>
                   <h2 className="h-display text-3xl">What can we help with?</h2>
-                  <div className="mt-6 grid gap-3 sm:grid-cols-2">
+                  <div className="grid-cols-1 mt-6 grid gap-3 sm:grid-cols-2">
                     {options.map((o) => (
                       <button key={o.slug} onClick={() => setService(o.slug)} className={`rounded-2xl border-2 p-4 text-left font-semibold transition ${service === o.slug ? 'border-ink bg-sand' : 'border-ink/10 hover:border-ink/30'}`}>{o.title}</button>
                     ))}
@@ -83,7 +83,7 @@ export default function Book() {
                 }}>
                   <h2 className="h-display text-3xl">Almost there</h2>
                   <p className="mt-2 flex items-center gap-2 text-sm text-ink/60"><CalendarCheck className="size-4" />{chosen} · {date} · {time}</p>
-                  <div className="mt-6 grid gap-4 sm:grid-cols-2">
+                  <div className="grid-cols-1 mt-6 grid gap-4 sm:grid-cols-2">
                     <input required name="name" placeholder="Full name" autoComplete="name" className="field" />
                     <input required name="phone" type="tel" placeholder="Phone" autoComplete="tel" className="field" />
                     <input required name="email" type="email" placeholder="Email" autoComplete="email" className="field sm:col-span-2" />

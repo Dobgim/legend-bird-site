@@ -10,7 +10,7 @@ export default function FAQ() {
     <>
       <PageHero eyebrow="Help centre" title="Questions, answered." image="photo-1781191814502-98a37f139f3d" />
       <section className="bg-cream py-24 text-ink">
-        <div className="container-x grid gap-14 lg:grid-cols-[1fr_2fr]">
+        <div className="grid-cols-1 container-x grid gap-14 lg:grid-cols-[1fr_2fr]">
           <Reveal>
             <h2 className="h-display text-4xl">Still wondering?</h2>
             <p className="mt-4 text-ink/65">If your question isn’t here, our keepers reply to every message — usually within the hour.</p>
