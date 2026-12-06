@@ -8,6 +8,25 @@ import Footer from './Footer'
 import CartDrawer from './CartDrawer'
 import { useShop } from '../store/shop'
 import { site } from '../data/site'
+import { getProduct } from '../data/products'
+import { posts, services } from '../data/content'
+
+const titles: Record<string, string> = {
+  '/about': 'About Us', '/services': 'Services', '/shop': 'Shop', '/cart': 'Your Cart', '/checkout': 'Checkout',
+  '/wishlist': 'Wishlist', '/species': 'Bird Library', '/gallery': 'Gallery', '/journal': 'Journal', '/faq': 'FAQ',
+  '/contact': 'Contact', '/book': 'Book a Visit', '/christmas': 'Christmas Shop',
+}
+
+function pageTitle(path: string) {
+  const home = 'Plumora | Birds, Poultry & Avian Care'
+  if (path === '/') return home
+  const [, section, slug] = path.split('/')
+  let name: string | undefined = titles['/' + section]
+  if (slug && section === 'shop') name = getProduct(slug)?.name
+  if (slug && section === 'services') name = services.find((x) => x.slug === slug)?.title
+  if (slug && section === 'journal') name = posts.find((x) => x.slug === slug)?.title
+  return name ? `${name} | Plumora` : 'Page not found | Plumora'
+}
 
 let lenis: Lenis | null = null
 
@@ -96,8 +115,9 @@ export default function Layout() {
     return () => { cancelAnimationFrame(id); lenis?.destroy(); lenis = null }
   }, [])
 
-  // New page always opens at the top
+  // New page always opens at the top, with its own tab title
   useEffect(() => {
+    document.title = pageTitle(location.pathname)
     if (lenis) lenis.scrollTo(0, { immediate: true })
     else window.scrollTo(0, 0)
   }, [location.pathname])

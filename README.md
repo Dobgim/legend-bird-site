@@ -31,6 +31,9 @@ The Christmas design (real Santa hat on the logo and headings, snowfall, Christm
 - Colours and fonts: `@theme` block in `src/index.css`
 - Promo codes: `PROMOS` in `src/pages/Checkout.tsx` (default `FIRSTFLIGHT` = 15% off)
 
+## Link previews
+When the site link is shared, apps show the title, description and `public/og-image.jpg` (set in `index.html`). On Vercel the full site address is filled in automatically; if you add a custom domain, set the environment variable `SITE_URL` (for example `https://yourdomain.com`) and redeploy.
+
 ## Deploying on Vercel
 Import the GitHub repo in Vercel — it detects Vite automatically (build `npm run build`, output `dist`). `vercel.json` handles page routing and caching.
 
