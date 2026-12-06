@@ -1,0 +1,82 @@
+import { motion } from 'motion/react'
+import { useState } from 'react'
+import { CheckCircle2, Clock, Mail, MapPin, MessageCircle, Phone } from 'lucide-react'
+import { PageHero, Reveal } from '../components/ui'
+import { site } from '../data/site'
+
+export default function Contact() {
+  const [sent, setSent] = useState(false)
+  const cards = [
+    { icon: Phone, t: 'Call us', v: site.phone, href: `tel:${site.phone.replace(/[^+\d]/g, '')}` },
+    { icon: MessageCircle, t: 'WhatsApp', v: 'Chat with a keeper', href: `https://wa.me/${site.whatsapp}` },
+    { icon: Mail, t: 'Email', v: site.email, href: `mailto:${site.email}` },
+    { icon: MapPin, t: 'Visit', v: site.address, href: 'https://www.openstreetmap.org' },
+  ]
+  return (
+    <>
+      <PageHero eyebrow="Contact" title="Say hello — we’re usually in the barn." image="photo-1631135089595-e1ae118c7e85" text="Questions about birds, orders, vet visits or coops? A real person replies within the hour during opening times." />
+
+      <section className="bg-cream py-24 text-ink">
+        <div className="container-x">
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {cards.map((c, i) => (
+              <Reveal key={c.t} delay={i * 0.08}>
+                <a href={c.href} target={c.href.startsWith('http') ? '_blank' : undefined} rel="noreferrer" className="group block h-full rounded-3xl bg-white p-7 transition duration-500 hover:-translate-y-1.5 hover:bg-ink hover:text-cream">
+                  <span className="grid size-12 place-items-center rounded-2xl bg-sand text-ember transition group-hover:bg-amber group-hover:text-ink"><c.icon className="size-5" /></span>
+                  <p className="mt-6 text-sm opacity-60">{c.t}</p>
+                  <p className="mt-1 font-semibold break-words">{c.v}</p>
+                </a>
+              </Reveal>
+            ))}
+          </div>
+
+          <div className="mt-16 grid gap-10 lg:grid-cols-[1.3fr_1fr]">
+            <Reveal>
+              <div className="rounded-3xl bg-white p-8 sm:p-10">
+                {sent ? (
+                  <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} className="py-16 text-center">
+                    <CheckCircle2 className="mx-auto size-14 text-leaf" />
+                    <h2 className="h-display mt-5 text-3xl">Message received!</h2>
+                    <p className="mt-2 text-ink/60">A keeper will get back to you shortly.</p>
+                    <button onClick={() => setSent(false)} className="mt-6 text-sm font-semibold underline underline-offset-4">Send another</button>
+                  </motion.div>
+                ) : (
+                  <form onSubmit={(e) => { e.preventDefault(); setSent(true) }} className="grid gap-4 sm:grid-cols-2">
+                    <h2 className="h-display text-3xl sm:col-span-2">Send us a message</h2>
+                    <input required name="name" placeholder="Your name" autoComplete="name" className="field" />
+                    <input required name="email" type="email" placeholder="Email" autoComplete="email" className="field" />
+                    <input name="phone" type="tel" placeholder="Phone (optional)" autoComplete="tel" className="field" />
+                    <select name="topic" className="field" defaultValue="">
+                      <option value="" disabled>What’s it about?</option>
+                      <option>Buying birds</option><option>An existing order</option><option>Vet appointment</option><option>Coop or aviary build</option><option>Something else</option>
+                    </select>
+                    <textarea required name="message" rows={5} placeholder="Tell us about your birds…" className="field sm:col-span-2" />
+                    <button className="rounded-full bg-ink py-4 font-semibold text-cream transition hover:bg-moss sm:col-span-2">Send message</button>
+                  </form>
+                )}
+              </div>
+            </Reveal>
+            <Reveal delay={0.1}>
+              <div className="flex h-full flex-col gap-5">
+                <div className="min-h-72 flex-1 overflow-hidden rounded-3xl bg-sand">
+                  <iframe
+                    title="Map"
+                    loading="lazy"
+                    className="h-full min-h-72 w-full grayscale-[60%]"
+                    src="https://www.openstreetmap.org/export/embed.html?bbox=-0.20%2C51.48%2C-0.05%2C51.54&layer=mapnik"
+                  />
+                </div>
+                <div className="rounded-3xl bg-ink p-7 text-cream">
+                  <p className="flex items-center gap-2 font-semibold"><Clock className="size-4 text-amber" />Opening hours</p>
+                  <ul className="mt-4 space-y-2 text-sm">
+                    {site.hours.map((h) => <li key={h.d} className="flex justify-between"><span className="text-cream/60">{h.d}</span><span>{h.h}</span></li>)}
+                  </ul>
+                </div>
+              </div>
+            </Reveal>
+          </div>
+        </div>
+      </section>
+    </>
+  )
+}
