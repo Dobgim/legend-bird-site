@@ -4,7 +4,7 @@ import { Link, Navigate, useParams } from 'react-router'
 import { Check, ChevronRight, Heart, Minus, Plus, RotateCcw, ShieldCheck, Truck } from 'lucide-react'
 import { Img, Reveal, Stars } from '../components/ui'
 import ProductCard from '../components/ProductCard'
-import { getProduct, products } from '../data/products'
+import { avgRating, getProduct, products } from '../data/products'
 import { useShop } from '../store/shop'
 import { money } from '../lib/img'
 
@@ -22,7 +22,7 @@ export default function Product() {
 
   return (
     <>
-      <section className="bg-cream pt-28 pb-24 text-ink">
+      <section className="bg-cream pt-36 pb-24 text-ink">
         <div className="container-x">
           <nav className="flex items-center gap-1 text-sm text-ink/50" aria-label="Breadcrumb">
             <Link to="/" className="hover:text-ink">Home</Link><ChevronRight className="size-3.5" />
@@ -55,7 +55,7 @@ export default function Product() {
             <div className="lg:pt-4">
               <p className="text-xs font-semibold tracking-[0.2em] text-bark uppercase">{p.category}</p>
               <h1 className="h-display mt-3 text-5xl leading-tight">{p.name}</h1>
-              <div className="mt-3 flex items-center gap-3"><Stars value={p.rating} /><span className="text-sm text-ink/55">{p.rating} · {p.reviews} reviews</span></div>
+              {p.reviews?.length ? <div className="mt-3 flex items-center gap-3"><Stars value={avgRating(p.reviews)} /><span className="text-sm text-ink/55">{avgRating(p.reviews).toFixed(1)} · {p.reviews.length} reviews</span></div> : null}
               <div className="mt-6 flex items-baseline gap-3">
                 <span className="h-display text-4xl">{money(p.price)}</span>
                 {p.compareAt && <span className="text-lg text-ink/40 line-through">{money(p.compareAt)}</span>}
@@ -87,7 +87,7 @@ export default function Product() {
               {/* Tabs */}
               <div className="mt-10">
                 <div className="flex gap-6 border-b border-ink/10">
-                  {(['details', 'delivery', 'reviews'] as const).map((t) => (
+                  {(p.reviews?.length ? (['details', 'delivery', 'reviews'] as const) : (['details', 'delivery'] as const)).map((t) => (
                     <button key={t} onClick={() => setTab(t)} className={`relative pb-3 text-sm font-semibold capitalize transition ${tab === t ? 'text-ink' : 'text-ink/45 hover:text-ink'}`}>
                       {t}
                       {tab === t && <motion.span layoutId="ptab" className="absolute inset-x-0 -bottom-px h-0.5 bg-ink" />}
@@ -102,11 +102,11 @@ export default function Product() {
                         <ul className="mt-5 grid gap-2 sm:grid-cols-2">{p.features.map((f) => <li key={f} className="flex gap-2"><Check className="mt-0.5 size-4 shrink-0 text-leaf" />{f}</li>)}</ul>
                       </>
                     )}
-                    {tab === 'delivery' && <p className="leading-relaxed">Supplies ship within 1–2 working days. Live birds are delivered by our own drivers in ventilated carriers on scheduled days within 150 km — we’ll call to arrange a time. Pay on delivery by cash, card or mobile money.</p>}
+                    {tab === 'delivery' && <p className="leading-relaxed">Supplies ship within 1–2 working days. Live birds are delivered by our own drivers in ventilated carriers on scheduled days within 150 km — we’ll call to arrange a time. Pay securely with PayPal, Zelle, Chime or a Plumora gift card.</p>}
                     {tab === 'reviews' && (
                       <div className="space-y-5">
-                        {[['Amara N.', 'Exactly as described and beautifully packed. Will order again.'], ['Peter O.', 'Healthy, calm birds and great advice on the phone.']].map(([n, t]) => (
-                          <div key={n} className="rounded-2xl bg-white p-5"><div className="flex items-center justify-between"><b className="text-ink">{n}</b><Stars value={5} /></div><p className="mt-2">{t}</p></div>
+                        {p.reviews?.map((r) => (
+                          <div key={r.name + r.text} className="rounded-2xl bg-white p-5"><div className="flex items-center justify-between"><b className="text-ink">{r.name}</b><Stars value={r.rating} /></div><p className="mt-2">{r.text}</p></div>
                         ))}
                       </div>
                     )}

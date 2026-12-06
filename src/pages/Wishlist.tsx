@@ -9,7 +9,7 @@ export default function Wishlist() {
   const add = useShop((s) => s.add)
   const items = products.filter((p) => wishlist.includes(p.slug))
   return (
-    <section className="min-h-screen bg-cream pt-32 pb-24 text-ink">
+    <section className="min-h-screen bg-cream pt-40 pb-24 text-ink">
       <div className="container-x">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>

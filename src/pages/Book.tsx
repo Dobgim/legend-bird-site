@@ -4,6 +4,8 @@ import { useSearchParams, Link } from 'react-router'
 import { ArrowLeft, CalendarCheck, CheckCircle2 } from 'lucide-react'
 import { PageHero } from '../components/ui'
 import { services } from '../data/content'
+import { sendToOwner } from '../lib/send'
+import { site } from '../data/site'
 
 const times = ['08:00', '09:30', '11:00', '13:00', '14:30', '16:00']
 
@@ -15,6 +17,8 @@ export default function Book() {
   const [date, setDate] = useState('')
   const [time, setTime] = useState('')
   const [done, setDone] = useState(false)
+  const [busy, setBusy] = useState(false)
+  const [failed, setFailed] = useState(false)
   const options = [{ slug: 'farm-visit', title: 'Farm visit & tour' }, ...(plan ? [{ slug: 'plan', title: `${plan} care plan` }] : []), ...services]
   const chosen = options.find((o) => o.slug === service)?.title
   const today = new Date().toISOString().slice(0, 10)
@@ -69,18 +73,26 @@ export default function Book() {
                   </div>
                 </motion.div>
               ) : (
-                <motion.form key="s2" initial={{ opacity: 0, x: 30 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -30 }} onSubmit={(e) => { e.preventDefault(); setDone(true) }}>
+                <motion.form key="s2" initial={{ opacity: 0, x: 30 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -30 }} onSubmit={async (e) => {
+                  e.preventDefault()
+                  const f = Object.fromEntries(new FormData(e.currentTarget)) as Record<string, string>
+                  setBusy(true); setFailed(false)
+                  const ok = await sendToOwner(`New booking: ${chosen} — ${date} ${time}`, { Service: chosen ?? service, Date: date, Time: time, ...f }, f.email)
+                  setBusy(false)
+                  if (ok) setDone(true); else setFailed(true)
+                }}>
                   <h2 className="h-display text-3xl">Almost there</h2>
                   <p className="mt-2 flex items-center gap-2 text-sm text-ink/60"><CalendarCheck className="size-4" />{chosen} · {date} · {time}</p>
                   <div className="mt-6 grid gap-4 sm:grid-cols-2">
-                    <input required placeholder="Full name" autoComplete="name" className="field" />
-                    <input required type="tel" placeholder="Phone" autoComplete="tel" className="field" />
-                    <input type="email" placeholder="Email" autoComplete="email" className="field sm:col-span-2" />
-                    <textarea rows={3} placeholder="Tell us about your birds (species, how many…)" className="field sm:col-span-2" />
+                    <input required name="name" placeholder="Full name" autoComplete="name" className="field" />
+                    <input required name="phone" type="tel" placeholder="Phone" autoComplete="tel" className="field" />
+                    <input required name="email" type="email" placeholder="Email" autoComplete="email" className="field sm:col-span-2" />
+                    <textarea name="message" rows={3} placeholder="Tell us about your birds (species, how many…)" className="field sm:col-span-2" />
                   </div>
+                  {failed && <p className="mt-5 text-sm text-ember">Your booking couldn’t be sent. Please try again, or call {site.phone}.</p>}
                   <div className="mt-8 flex gap-3">
                     <button type="button" onClick={() => setStep(1)} className="grid size-14 place-items-center rounded-full border border-ink/15" aria-label="Back"><ArrowLeft className="size-5" /></button>
-                    <button className="flex-1 rounded-full bg-amber py-4 font-semibold transition hover:bg-amber-soft">Confirm booking</button>
+                    <button disabled={busy} className="flex-1 rounded-full bg-amber py-4 font-semibold transition hover:bg-amber-soft disabled:opacity-60">{busy ? "Sending…" : "Confirm booking"}</button>
                   </div>
                 </motion.form>
               )}

@@ -1,5 +1,9 @@
 export type Category = 'Live Birds' | 'Eggs' | 'Feed & Seed' | 'Housing' | 'Feeders' | 'Health'
 
+export interface Review { name: string; rating: number; text: string }
+
+export const avgRating = (r: Review[]) => r.reduce((a, x) => a + x.rating, 0) / r.length
+
 export interface Product {
   slug: string
   name: string
@@ -7,8 +11,8 @@ export interface Product {
   price: number
   compareAt?: number
   unit: string
-  rating: number
-  reviews: number
+  /** Real customer reviews only — leave empty until you have them. Stars and the Reviews tab appear automatically. */
+  reviews?: Review[]
   images: string[]
   badge?: 'Bestseller' | 'New' | 'Sale' | 'Limited'
   short: string
@@ -28,7 +32,7 @@ export const categories: { name: Category; image: string; blurb: string }[] = [
 export const products: Product[] = [
   {
     slug: 'day-old-broiler-chicks', name: 'Day-Old Chicks', category: 'Live Birds', price: 24, unit: 'pack of 10',
-    rating: 4.9, reviews: 312, badge: 'Bestseller',
+    badge: 'Bestseller',
     images: ['photo-1546833629-86e5534d5496', 'photo-1546272989-40c92939c6c2', 'photo-1780832612785-4fa4e83f3e7c'],
     short: 'Lively, vaccinated chicks from our own hatchery.',
     description: 'Hatched on our farm and vaccinated on day one, these chicks are sorted for vigour before they ever leave the brooder. Each pack ships with a starter guide covering heat, water and the first two weeks of feeding.',
@@ -36,7 +40,7 @@ export const products: Product[] = [
   },
   {
     slug: 'point-of-lay-hens', name: 'Point-of-Lay Hens', category: 'Live Birds', price: 18, unit: 'per bird',
-    rating: 4.8, reviews: 204,
+   
     images: ['photo-1606443589134-2c65a11ac828', 'photo-1687766824050-037c75d8f03b', 'photo-1700038129254-d31d232e8658'],
     short: '18-week hens, ready to lay within days.',
     description: 'Gentle, productive brown hens raised free-range on pasture. They are handled daily, so they settle quickly into a new coop and typically begin laying within one to two weeks.',
@@ -44,7 +48,7 @@ export const products: Product[] = [
   },
   {
     slug: 'heritage-rooster', name: 'Heritage Rooster', category: 'Live Birds', price: 35, unit: 'per bird',
-    rating: 4.7, reviews: 88, badge: 'Limited',
+    badge: 'Limited',
     images: ['photo-1605490552919-bb0a239812c1', 'photo-1579088092239-0f893322cfdc', 'photo-1763517174761-ace8f989c797'],
     short: 'Strong heritage-line cockerel for breeding flocks.',
     description: 'Selected from our heritage breeding pens for good conformation, sound legs and an even temper with hens. A natural protector for free-ranging flocks.',
@@ -52,7 +56,7 @@ export const products: Product[] = [
   },
   {
     slug: 'pekin-ducklings', name: 'Pekin Ducklings', category: 'Live Birds', price: 22, unit: 'pair',
-    rating: 4.8, reviews: 131, badge: 'New',
+    badge: 'New',
     images: ['photo-1759296207466-1ffa84064931', 'photo-1610834298273-a2ec97ba979d', 'photo-1564149567196-0c1d8bb7148f'],
     short: 'Friendly, fast-growing white ducks.',
     description: 'Pekins are cheerful, hardy and wonderful foragers that keep slugs out of the garden. Sold in pairs because ducks thrive in company.',
@@ -60,7 +64,7 @@ export const products: Product[] = [
   },
   {
     slug: 'japanese-quail', name: 'Japanese Quail', category: 'Live Birds', price: 30, unit: 'group of 6',
-    rating: 4.9, reviews: 97,
+   
     images: ['photo-1766758437254-9ff076fd3b3a', 'photo-1787855910308-27c5d543e36a'],
     short: 'Compact layers — perfect for small spaces.',
     description: 'Quail mature in just six weeks and lay small, speckled eggs almost every day. Quiet enough for urban gardens and balconies.',
@@ -68,7 +72,7 @@ export const products: Product[] = [
   },
   {
     slug: 'bronze-turkey-poults', name: 'Bronze Turkey Poults', category: 'Live Birds', price: 40, unit: 'per bird',
-    rating: 4.6, reviews: 54,
+   
     images: ['photo-1760315199636-373d3fc4dc25', 'photo-1769289950914-9669f55786ac', 'photo-1606081165491-3384c9156db9'],
     short: 'Classic bronze turkeys, raised slowly on pasture.',
     description: 'Started poults (4 weeks) past the delicate early stage. Bronze turkeys are curious, personable and grow into impressive birds.',
@@ -76,7 +80,7 @@ export const products: Product[] = [
   },
   {
     slug: 'budgie-pair', name: 'Hand-Tamed Budgie Pair', category: 'Live Birds', price: 45, unit: 'pair',
-    rating: 5, reviews: 176, badge: 'Bestseller',
+    badge: 'Bestseller',
     images: ['photo-1560813562-fd09315f5ce8', 'photo-1560595643-90bb555b2eaa', 'photo-1758253292835-0c649b7ad1cc'],
     short: 'Sociable, colourful companions for any home.',
     description: 'Our budgies are raised in a large flight aviary and handled from fledging, so they step up readily. A vet check is completed before they go home.',
@@ -84,7 +88,7 @@ export const products: Product[] = [
   },
   {
     slug: 'indian-peafowl-pair', name: 'Indian Peafowl Pair', category: 'Live Birds', price: 320, compareAt: 380, unit: 'pair',
-    rating: 4.9, reviews: 22, badge: 'Sale',
+    badge: 'Sale',
     images: ['photo-1548148491-90655471726c', 'photo-1554658506-487b008909d1', 'photo-1785103023528-b6020bcccfef'],
     short: 'Breathtaking ornamental birds for estates & farms.',
     description: 'A one-year-old peacock and peahen from our ornamental pens. They need generous space and a tall roost, and repay you with an unforgettable display every spring.',
@@ -92,7 +96,7 @@ export const products: Product[] = [
   },
   {
     slug: 'fertile-hatching-eggs', name: 'Fertile Hatching Eggs', category: 'Eggs', price: 16, unit: 'dozen',
-    rating: 4.7, reviews: 143,
+   
     images: ['photo-1585355611266-f01530088d60', 'photo-1664339307400-9c22e5f44496'],
     short: 'Candled, fresh eggs from our breeding pens.',
     description: 'Collected daily and candled before dispatch. Packed point-down in cushioned trays so they arrive ready to set in your incubator.',
@@ -100,7 +104,7 @@ export const products: Product[] = [
   },
   {
     slug: 'free-range-eggs', name: 'Free-Range Table Eggs', category: 'Eggs', price: 9, unit: 'tray of 30',
-    rating: 4.9, reviews: 521, badge: 'Bestseller',
+    badge: 'Bestseller',
     images: ['photo-1593462430565-94f606c65e71', 'photo-1664339307400-9c22e5f44496'],
     short: 'Deep-yolk eggs from hens on open pasture.',
     description: 'Our hens roam grass all day, which shows in the rich orange yolks. Collected each morning and delivered within 48 hours.',
@@ -108,7 +112,7 @@ export const products: Product[] = [
   },
   {
     slug: 'layer-pellets-25kg', name: 'Layer Pellets 25 kg', category: 'Feed & Seed', price: 32, unit: 'bag',
-    rating: 4.8, reviews: 266,
+   
     images: ['photo-1694984717433-061c8060473f', 'photo-1641893638805-5942e0afbec4'],
     short: '16% protein ration for strong shells.',
     description: 'A balanced, milled layer ration with calcium, vitamins and natural marigold for colourful yolks. Formulated with our consulting nutritionist.',
@@ -116,7 +120,7 @@ export const products: Product[] = [
   },
   {
     slug: 'wild-bird-seed-mix', name: 'Garden Bird Seed Mix 5 kg', category: 'Feed & Seed', price: 14, unit: 'bag',
-    rating: 4.7, reviews: 189,
+   
     images: ['photo-1645520718914-41f26f22e107', 'photo-1733516858066-324f793bec01'],
     short: 'No-mess blend that attracts more species.',
     description: 'Husk-free sunflower hearts, millet, kibbled peanuts and nyjer. Less waste under the feeder and a bigger variety of visitors.',
@@ -124,7 +128,7 @@ export const products: Product[] = [
   },
   {
     slug: 'cedar-chicken-coop', name: 'Cedar Chicken Coop', category: 'Housing', price: 389, compareAt: 449, unit: 'houses 6 hens',
-    rating: 4.9, reviews: 74, badge: 'Sale',
+    badge: 'Sale',
     images: ['photo-1761839258830-81f87b1c6d62', 'photo-1553531009-c4605f302b47'],
     short: 'Solid cedar, predator-proof, easy to clean.',
     description: 'Built in our workshop from rot-resistant cedar with a pull-out droppings tray, two nest boxes and fox-proof latches. Delivery and assembly included.',
@@ -132,7 +136,7 @@ export const products: Product[] = [
   },
   {
     slug: 'vintage-aviary-cage', name: 'Vintage Aviary Cage', category: 'Housing', price: 129, unit: 'each',
-    rating: 4.6, reviews: 41, badge: 'New',
+    badge: 'New',
     images: ['photo-1784922991561-5abd9b91cae1', 'photo-1626016941451-728b7b11bc11'],
     short: 'Powder-coated dome cage for small parrots.',
     description: 'A roomy dome cage with bar spacing for budgies, canaries and finches. Includes two perches, two bowls and a seed guard.',
@@ -140,7 +144,7 @@ export const products: Product[] = [
   },
   {
     slug: 'cedar-bird-house', name: 'Cedar Nest Box', category: 'Feeders', price: 29, unit: 'each',
-    rating: 4.8, reviews: 112,
+   
     images: ['photo-1590238750866-f99d3febe496', 'photo-1610895307603-3c8161390bff'],
     short: 'Hand-built nest box for tits & sparrows.',
     description: 'A 32 mm entrance hole, drainage, and a hinged roof for end-of-season cleaning. Untreated cedar keeps nestlings safe.',
@@ -148,7 +152,7 @@ export const products: Product[] = [
   },
   {
     slug: 'hanging-peanut-feeder', name: 'Hanging Peanut Feeder', category: 'Feeders', price: 19, unit: 'each',
-    rating: 4.7, reviews: 98,
+   
     images: ['photo-1767341634510-c24bf0deb86c', 'photo-1621807147195-580cddd8f758'],
     short: 'Squirrel-resistant steel mesh feeder.',
     description: 'A heavy-gauge steel mesh tube that lets birds peck safely while keeping whole nuts in. Twist-lock lid for quick refills.',
@@ -156,7 +160,7 @@ export const products: Product[] = [
   },
   {
     slug: 'poultry-health-kit', name: 'Flock Health Kit', category: 'Health', price: 27, unit: 'kit',
-    rating: 4.9, reviews: 64,
+   
     images: ['photo-1628511360216-2f385a84aace', 'photo-1606443589134-2c65a11ac828'],
     short: 'Everything for routine checks & first aid.',
     description: 'Put together by our avian vets: wound spray, electrolytes, mite powder, leg-band set and a printed health-check routine.',

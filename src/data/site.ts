@@ -37,13 +37,11 @@ export const stats = [
   { value: 15, suffix: ' yrs', label: 'On the farm' },
 ]
 
-export const testimonials = [
-  { name: 'Amara N.', role: 'Backyard keeper', text: 'Our ten point-of-lay hens arrived calm, vaccinated and laying within a week. The coop install crew left the yard cleaner than they found it.', rating: 5 },
-  { name: 'David K.', role: 'Poultry farmer, 2,000 birds', text: 'Plumora’s consulting visit cut our feed waste by almost a fifth. Practical advice from people who clearly keep birds themselves.', rating: 5 },
-  { name: 'Lucia M.', role: 'Budgie & cockatiel owner', text: 'The avian vet spotted a beak problem two other clinics missed. Gentle, patient, and they explained everything.', rating: 5 },
-  { name: 'Peter O.', role: 'Hobby breeder', text: 'Ordered fertile eggs and an incubator setup — 11 of 12 hatched. The hatch guide they sent was gold.', rating: 5 },
-  { name: 'Grace T.', role: 'School garden lead', text: 'They built a wild-bird habitat corner for our pupils. We now log 19 species from the classroom window.', rating: 5 },
-]
+/**
+ * Real customer testimonials only. The Home page section stays hidden until this has entries.
+ * Format: { name: 'First L.', role: 'Backyard keeper', text: 'What they said…', rating: 5 },
+ */
+export const testimonials: { name: string; role: string; text: string; rating: number }[] = []
 
 export const faqs = [
   { q: 'Do you deliver live birds?', a: 'Yes. Live birds travel in ventilated, climate-aware carriers with our own drivers within 150 km. Further away, we arrange collection days at partner farms.' },
@@ -51,7 +49,7 @@ export const faqs = [
   { q: 'What is your guarantee on live birds?', a: 'If a bird shows illness within 7 days of arrival, send us a photo or video and we will replace it or refund you — no long forms.' },
   { q: 'Can I visit the farm before buying?', a: 'Of course. Book a visit from the Book page; weekend tours run every Saturday morning.' },
   { q: 'Do you treat pet birds as well as poultry?', a: 'Our avian vets see everything from day-old chicks to macaws, including home visits for flocks of 20 birds or more.' },
-  { q: 'How do I pay?', a: 'You can pay on delivery by cash, card terminal or mobile money. Business customers can request an invoice with 14-day terms.' },
+  { q: 'How do I pay?', a: 'Choose PayPal, Zelle, Chime or a Plumora gift card at checkout. After you place your order we email you the payment details — nothing is charged on the website itself.' },
   { q: 'Can you build a coop to my measurements?', a: 'Yes. Book a Coop Design consultation, and we will measure, draw and quote before any work begins.' },
   { q: 'Do you buy birds or eggs from local keepers?', a: 'We partner with certified local breeders. Reach out through the Contact page with your flock details.' },
 ]

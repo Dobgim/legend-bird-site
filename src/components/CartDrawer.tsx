@@ -24,7 +24,7 @@ export function ShippingBar({ subtotal, dark = false }: { subtotal: number; dark
     <div>
       <p className={`flex items-center gap-2 text-xs ${dark ? 'text-cream/70' : 'text-ink/70'}`}>
         <Truck className="size-4 text-amber" />
-        {left > 0 ? <>Add <b>{money(left)}</b> more for free delivery</> : <b>You’ve unlocked free delivery 🎉</b>}
+        {left > 0 ? <>Add <b>{money(left)}</b> more for free delivery</> : <b>You’ve unlocked free delivery</b>}
       </p>
       <div className={`mt-2 h-1.5 overflow-hidden rounded-full ${dark ? 'bg-white/10' : 'bg-ink/10'}`}>
         <motion.div className="h-full rounded-full bg-gradient-to-r from-amber to-ember" animate={{ width: `${pct}%` }} transition={{ duration: 0.6 }} />
@@ -97,7 +97,7 @@ export default function CartDrawer() {
                 </ul>
                 <div className="space-y-3 border-t border-ink/10 px-6 py-5">
                   <div className="flex justify-between text-lg font-semibold"><span>Subtotal</span><span>{money(subtotal)}</span></div>
-                  <p className="text-xs text-ink/50">Delivery calculated at checkout. Pay on delivery.</p>
+                  <p className="text-xs text-ink/50">Delivery calculated at checkout. Pay with PayPal, Zelle, Chime or gift card.</p>
                   <Link to="/checkout" onClick={() => setOpen(false)} className="block rounded-full bg-amber py-4 text-center font-semibold text-ink transition hover:bg-amber-soft">Checkout · {money(subtotal)}</Link>
                   <Link to="/cart" onClick={() => setOpen(false)} className="block py-1 text-center text-sm font-medium text-ink/60 underline-offset-4 hover:underline">View full cart</Link>
                 </div>

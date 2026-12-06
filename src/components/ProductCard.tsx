@@ -1,7 +1,7 @@
 import { motion } from 'motion/react'
 import { Link } from 'react-router'
 import { Heart, Plus } from 'lucide-react'
-import type { Product } from '../data/products'
+import { avgRating, type Product } from '../data/products'
 import { useShop } from '../store/shop'
 import { money } from '../lib/img'
 import { Img, Stars } from './ui'
@@ -48,7 +48,7 @@ export default function ProductCard({ p, i = 0 }: { p: Product; i?: number }) {
         <div>
           <p className="text-[11px] font-semibold tracking-[0.18em] text-bark uppercase">{p.category}</p>
           <Link to={`/shop/${p.slug}`} className="mt-1 block font-semibold leading-snug text-ink transition hover:text-ember">{p.name}</Link>
-          <div className="mt-1.5 flex items-center gap-2 text-ink"><Stars value={p.rating} /><span className="text-xs text-ink/45">({p.reviews})</span></div>
+          {p.reviews?.length ? <div className="mt-1.5 flex items-center gap-2 text-ink"><Stars value={avgRating(p.reviews)} /><span className="text-xs text-ink/45">({p.reviews.length})</span></div> : null}
         </div>
         <div className="text-right">
           <p className="font-semibold text-ink">{money(p.price)}</p>

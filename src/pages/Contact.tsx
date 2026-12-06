@@ -3,9 +3,20 @@ import { useState } from 'react'
 import { CheckCircle2, Clock, Mail, MapPin, MessageCircle, Phone } from 'lucide-react'
 import { PageHero, Reveal } from '../components/ui'
 import { site } from '../data/site'
+import { sendToOwner } from '../lib/send'
 
 export default function Contact() {
   const [sent, setSent] = useState(false)
+  const [busy, setBusy] = useState(false)
+  const [failed, setFailed] = useState(false)
+  const submit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault()
+    const f = Object.fromEntries(new FormData(e.currentTarget)) as Record<string, string>
+    setBusy(true); setFailed(false)
+    const ok = await sendToOwner(`Website message: ${f.topic || "General"} — ${f.name}`, f, f.email)
+    setBusy(false)
+    if (ok) setSent(true); else setFailed(true)
+  }
   const cards = [
     { icon: Phone, t: 'Call us', v: site.phone, href: `tel:${site.phone.replace(/[^+\d]/g, '')}` },
     { icon: MessageCircle, t: 'WhatsApp', v: 'Chat with a keeper', href: `https://wa.me/${site.whatsapp}` },
@@ -41,7 +52,7 @@ export default function Contact() {
                     <button onClick={() => setSent(false)} className="mt-6 text-sm font-semibold underline underline-offset-4">Send another</button>
                   </motion.div>
                 ) : (
-                  <form onSubmit={(e) => { e.preventDefault(); setSent(true) }} className="grid gap-4 sm:grid-cols-2">
+                  <form onSubmit={submit} className="grid gap-4 sm:grid-cols-2">
                     <h2 className="h-display text-3xl sm:col-span-2">Send us a message</h2>
                     <input required name="name" placeholder="Your name" autoComplete="name" className="field" />
                     <input required name="email" type="email" placeholder="Email" autoComplete="email" className="field" />
@@ -51,7 +62,8 @@ export default function Contact() {
                       <option>Buying birds</option><option>An existing order</option><option>Vet appointment</option><option>Coop or aviary build</option><option>Something else</option>
                     </select>
                     <textarea required name="message" rows={5} placeholder="Tell us about your birds…" className="field sm:col-span-2" />
-                    <button className="rounded-full bg-ink py-4 font-semibold text-cream transition hover:bg-moss sm:col-span-2">Send message</button>
+                    {failed && <p className="text-sm text-ember sm:col-span-2">Your message couldn’t be sent. Please try again, or call {site.phone}.</p>}
+                    <button disabled={busy} className="rounded-full bg-ink py-4 font-semibold text-cream transition hover:bg-moss disabled:opacity-60 sm:col-span-2">{busy ? "Sending…" : "Send message"}</button>
                   </form>
                 )}
               </div>

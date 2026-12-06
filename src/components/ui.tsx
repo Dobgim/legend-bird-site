@@ -146,7 +146,7 @@ export function Marquee({ items, className = '' }: { items: string[]; className?
         {row.map((t, i) => (
           <span key={i} className="flex items-center gap-10 whitespace-nowrap">
             <span className="h-display text-3xl italic sm:text-5xl">{t}</span>
-            <span className="text-amber">✦</span>
+            <svg viewBox="0 0 24 24" className="size-5 shrink-0 fill-amber" aria-hidden><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z" /></svg>
           </span>
         ))}
       </div>
@@ -157,7 +157,7 @@ export function Marquee({ items, className = '' }: { items: string[]; className?
 /* ---------- Inner page hero (cinematic banner) ---------- */
 export function PageHero({ title, eyebrow, image, text, children }: { title: string; eyebrow: string; image: string; text?: string; children?: ReactNode }) {
   return (
-    <section className="grain relative flex min-h-[62vh] items-end overflow-hidden bg-ink pt-32 pb-16">
+    <section className="grain relative flex min-h-[62vh] items-end overflow-hidden bg-ink pt-40 pb-16">
       <div className="absolute inset-0">
         <Img id={image} alt="" eager className="h-full w-full animate-kenburns object-cover" />
         <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/55 to-ink/30" />

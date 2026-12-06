@@ -28,7 +28,7 @@ export default function Footer() {
               <Send className="size-4" />
             </button>
           </form>
-          {sent && <p className="mt-3 text-sm text-leaf">Thanks — you are on the list. 🪶</p>}
+          {sent && <p className="mt-3 text-sm text-leaf">Thanks — you are on the list.</p>}
         </div>
 
         <div className="lg:col-span-2">

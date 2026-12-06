@@ -16,7 +16,7 @@ export default function Cart() {
 
   return (
     <>
-      <section className="bg-cream pt-32 pb-24 text-ink">
+      <section className="bg-cream pt-40 pb-24 text-ink">
         <div className="container-x">
           <h1 className="h-display text-5xl sm:text-6xl">Your cart</h1>
           <p className="mt-2 text-ink/55">{count} {count === 1 ? 'item' : 'items'}</p>

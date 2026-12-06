@@ -1,9 +1,10 @@
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from 'motion/react'
 import { useEffect, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router'
-import { Heart, Menu, ShoppingBag, X } from 'lucide-react'
+import { ArrowRight, Heart, Menu, ShoppingBag, X } from 'lucide-react'
 import { nav, site } from '../data/site'
 import { useShop } from '../store/shop'
+import { useDaily } from '../data/daily'
 import { Img } from './ui'
 
 export function Logo({ className = '' }: { className?: string }) {
@@ -28,6 +29,7 @@ export default function Navbar() {
   const count = useShop((s) => s.cart.reduce((a, l) => a + l.qty, 0))
   const wish = useShop((s) => s.wishlist.length)
   const openCart = useShop((s) => s.openCart)
+  const today = useDaily()
   // Pages that start on a light background (no dark hero) need a solid bar from the top
   const lightTop = ['/cart', '/checkout', '/wishlist'].includes(pathname) || pathname.startsWith('/shop/')
 
@@ -51,6 +53,19 @@ export default function Navbar() {
           lightTop ? 'border-b border-white/5 bg-ink' : solid || open ? 'border-b border-white/5 bg-ink/75 backdrop-blur-xl' : 'border-b border-transparent'
         }`}
       >
+        {/* Daily good-news bar — a different message every day of the week */}
+        <AnimatePresence initial={false}>
+          {!solid && !open && (
+            <motion.div initial={{ height: 0 }} animate={{ height: 40 }} exit={{ height: 0 }} transition={{ duration: 0.35 }} className="overflow-hidden bg-gradient-to-r from-amber via-amber-soft to-amber text-ink">
+              <Link to={today.to} className="container-x group flex h-10 items-center justify-center gap-3 text-sm">
+                <span className="size-6 shrink-0 overflow-hidden rounded-full ring-2 ring-ink/15"><Img id={today.image} alt="" ratio={1} widths={[96]} sizes="24px" eager className="h-full w-full object-cover" /></span>
+                <b className="shrink-0">{today.headline}</b>
+                <span className="hidden truncate text-ink/75 md:inline">— {today.message}</span>
+                <span className="flex shrink-0 items-center gap-1 font-semibold underline-offset-4 group-hover:underline">{today.cta}<ArrowRight className="size-3.5 transition group-hover:translate-x-0.5" /></span>
+              </Link>
+            </motion.div>
+          )}
+        </AnimatePresence>
         <div className="container-x flex h-20 items-center justify-between gap-6">
           <Logo />
           <nav className="hidden items-center gap-1 lg:flex" aria-label="Main">

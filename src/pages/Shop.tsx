@@ -6,7 +6,7 @@ import { PageHero } from '../components/ui'
 import ProductCard from '../components/ProductCard'
 import { categories, products, type Category } from '../data/products'
 
-const sorts = { featured: 'Featured', 'price-asc': 'Price: low to high', 'price-desc': 'Price: high to low', rating: 'Top rated' } as const
+const sorts = { featured: 'Featured', 'price-asc': 'Price: low to high', 'price-desc': 'Price: high to low' } as const
 type Sort = keyof typeof sorts
 
 export default function Shop() {
@@ -19,7 +19,6 @@ export default function Shop() {
     let l = products.filter((p) => (!category || p.category === category) && (p.name + p.short + p.category).toLowerCase().includes(q.toLowerCase()))
     if (sort === 'price-asc') l = [...l].sort((a, b) => a.price - b.price)
     if (sort === 'price-desc') l = [...l].sort((a, b) => b.price - a.price)
-    if (sort === 'rating') l = [...l].sort((a, b) => b.rating - a.rating)
     return l
   }, [category, q, sort])
 
@@ -27,7 +26,7 @@ export default function Shop() {
 
   return (
     <>
-      <PageHero eyebrow="The farm shop" title="Birds, eggs & everything they need." image="photo-1641893638805-5942e0afbec4" text="Free delivery over $150 · Pay on delivery · 7-day health guarantee on live birds." />
+      <PageHero eyebrow="The farm shop" title="Birds, eggs & everything they need." image="photo-1641893638805-5942e0afbec4" text="Free delivery over $150 · PayPal, Zelle, Chime & gift cards · 7-day health guarantee on live birds." />
 
       <section className="bg-cream pt-10 pb-28 text-ink">
         <div className="container-x">

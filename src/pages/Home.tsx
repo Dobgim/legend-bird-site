@@ -5,7 +5,9 @@ import { ArrowRight, ArrowUpRight, BadgeCheck, Bed, Egg, Home as HomeIcon, Leaf,
 import { Button, Counter, Heading, Img, Marquee, Reveal, SplitText, Stars } from '../components/ui'
 import ProductCard from '../components/ProductCard'
 import CTA from '../components/CTA'
-import { categories, products } from '../data/products'
+import { categories, getProduct, products } from '../data/products'
+import { useDaily } from '../data/daily'
+import { money } from '../lib/img'
 import { gallery, posts, services, species } from '../data/content'
 import { stats, testimonials } from '../data/site'
 
@@ -21,6 +23,8 @@ function Hero() {
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] })
   const y = useTransform(scrollYProgress, [0, 1], ['0%', '30%'])
   const fade = useTransform(scrollYProgress, [0, 0.7], [1, 0])
+  const today = useDaily()
+  const pick = getProduct(today.pick) ?? products[0]
 
   useEffect(() => {
     const t = setInterval(() => setI((n) => (n + 1) % slides.length), 7000)
@@ -41,7 +45,7 @@ function Hero() {
 
       <motion.div style={{ opacity: fade }} className="container-x relative flex h-full flex-col justify-end pb-28 sm:justify-center sm:pb-0">
         <motion.span initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2, duration: 0.8 }} className="eyebrow">
-          Farm · Hatchery · Avian clinic
+          {today.headline} · Farm · Hatchery · Avian clinic
         </motion.span>
         <AnimatePresence mode="wait">
           <motion.h1
@@ -76,18 +80,23 @@ function Hero() {
         </div>
       </div>
 
-      {/* Floating live card */}
+      {/* Today's pick — changes every day of the week */}
       <motion.div
         initial={{ opacity: 0, x: 40 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 1.1, duration: 0.9 }}
-        className="absolute top-1/2 right-8 hidden w-64 -translate-y-1/2 animate-float rounded-2xl border border-white/10 bg-white/10 p-5 backdrop-blur-xl xl:block"
+        className="absolute top-1/2 right-8 hidden w-72 -translate-y-1/2 animate-float overflow-hidden rounded-2xl border border-white/10 bg-white/10 backdrop-blur-xl xl:block"
       >
-        <div className="flex items-center gap-2 text-xs font-semibold tracking-widest text-leaf uppercase">
-          <span className="relative flex size-2"><span className="absolute inline-flex size-full animate-ping rounded-full bg-leaf opacity-75" /><span className="relative inline-flex size-2 rounded-full bg-leaf" /></span>
-          Hatching this week
-        </div>
-        <p className="h-display mt-3 text-4xl">240 chicks</p>
-        <p className="mt-1 text-sm text-cream/60">Reserve yours before Friday.</p>
-        <Link to="/shop/day-old-broiler-chicks" className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-amber hover:gap-2 transition-all">Reserve now <ArrowRight className="size-4" /></Link>
+        <Link to={`/shop/${pick.slug}`} className="group block">
+          <div className="relative h-36 overflow-hidden">
+            <Img id={pick.images[0]} alt={pick.name} ratio={0.5} widths={[400, 600]} sizes="288px" eager className="h-full w-full object-cover transition duration-700 group-hover:scale-110" />
+            <span className="absolute top-3 left-3 rounded-full bg-amber px-3 py-1 text-[11px] font-bold tracking-wide text-ink">{today.headline}</span>
+          </div>
+          <div className="p-5">
+            <p className="text-xs font-semibold tracking-widest text-leaf uppercase">Today’s pick</p>
+            <p className="h-display mt-1 text-2xl leading-tight">{pick.name}</p>
+            <p className="mt-1 text-sm text-cream/60">{money(pick.price)} · {pick.unit}</p>
+            <span className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-amber transition-all group-hover:gap-2">Shop today’s pick <ArrowRight className="size-4" /></span>
+          </div>
+        </Link>
       </motion.div>
     </section>
   )
@@ -424,7 +433,7 @@ function Offer() {
                   onClick={() => { navigator.clipboard?.writeText('FIRSTFLIGHT'); setCopied(true) }}
                   className="rounded-full border-2 border-dashed border-ink/40 px-6 py-3 font-mono text-lg font-bold tracking-widest transition hover:border-ink"
                 >
-                  {copied ? 'Copied ✓' : 'FIRSTFLIGHT'}
+                  {copied ? 'Copied' : 'FIRSTFLIGHT'}
                 </button>
                 <Button to="/shop" variant="dark">Start shopping</Button>
               </div>
@@ -450,7 +459,7 @@ export default function Home() {
       <ServicesList />
       <Why />
       <Process />
-      <Testimonials />
+      {testimonials.length > 0 && <Testimonials />}
       <GalleryStrip />
       <Journal />
       <Offer />
