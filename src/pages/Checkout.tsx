@@ -8,8 +8,10 @@ import { money } from '../lib/img'
 import { sendToOwner } from '../lib/send'
 import { PAYMENT_DETAILS } from '../config'
 import { site } from '../data/site'
+import { christmasPromo, isChristmasSeason } from '../data/christmas'
 
 const PROMOS: Record<string, number> = { FIRSTFLIGHT: 0.15 }
+const activePromos = (): Record<string, number> => (isChristmasSeason() ? { ...PROMOS, [christmasPromo.code]: christmasPromo.rate } : PROMOS)
 
 type PayId = 'paypal' | 'zelle' | 'chime' | 'giftcard'
 const payments: { id: PayId; name: string; logo: string; note: string; bg: string }[] = [
@@ -69,7 +71,8 @@ export default function Checkout() {
 
   const applyPromo = () => {
     const c = code.trim().toUpperCase()
-    if (PROMOS[c]) { setPromo({ code: c, rate: PROMOS[c] }); setPromoError('') }
+    const codes = activePromos()
+    if (codes[c]) { setPromo({ code: c, rate: codes[c] }); setPromoError('') }
     else { setPromo(null); setPromoError('That code isn’t valid.') }
   }
 

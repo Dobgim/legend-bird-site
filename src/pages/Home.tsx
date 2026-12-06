@@ -5,6 +5,9 @@ import { ArrowRight, ArrowUpRight, BadgeCheck, Bed, Egg, Home as HomeIcon, Leaf,
 import { Button, Counter, Heading, Img, Marquee, Reveal, SplitText, Stars } from '../components/ui'
 import ProductCard from '../components/ProductCard'
 import CTA from '../components/CTA'
+import ChristmasShop from '../components/ChristmasShop'
+import { Snowfall } from '../components/Christmas'
+import { isChristmasSeason } from '../data/christmas'
 import { categories, getProduct, products } from '../data/products'
 import { useDaily } from '../data/daily'
 import { money } from '../lib/img'
@@ -42,6 +45,7 @@ function Hero() {
         <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/40 to-ink/50" />
         <div className="absolute inset-0 bg-gradient-to-r from-ink/80 via-ink/30 to-transparent" />
       </motion.div>
+      {isChristmasSeason() && <Snowfall density={0.7} />}
 
       <motion.div style={{ opacity: fade }} className="container-x relative flex h-full flex-col justify-end pb-28 sm:justify-center sm:pb-0">
         <motion.span initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2, duration: 0.8 }} className="eyebrow">
@@ -151,7 +155,7 @@ function Categories() {
           <Reveal><Link to="/shop" className="group inline-flex items-center gap-2 font-semibold">View the full shop <ArrowUpRight className="size-4 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" /></Link></Reveal>
         </div>
         <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {categories.map((c, i) => (
+          {categories.slice(0, 6).map((c, i) => (
             <Reveal key={c.name} delay={(i % 3) * 0.08}>
               <Link to={`/shop?category=${encodeURIComponent(c.name)}`} className="group relative block aspect-[4/3] overflow-hidden rounded-3xl bg-ink">
                 <Img id={c.image} alt={c.name} ratio={0.75} widths={[500, 900]} sizes="(min-width:1024px) 33vw, 50vw" className="h-full w-full object-cover opacity-80 duration-[1.2s] group-hover:scale-110 group-hover:opacity-60" />
@@ -452,6 +456,7 @@ export default function Home() {
       <div className="border-y border-white/5 bg-ink py-8 text-cream/80">
         <Marquee items={species.map((s) => s.name)} />
       </div>
+      {isChristmasSeason() && <ChristmasShop />}
       <Intro />
       <Categories />
       <Featured />

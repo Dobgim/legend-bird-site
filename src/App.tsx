@@ -21,6 +21,7 @@ const loaders = {
   FAQ: () => import('./pages/FAQ'),
   Contact: () => import('./pages/Contact'),
   Book: () => import('./pages/Book'),
+  Christmas: () => import('./pages/Christmas'),
   NotFound: () => import('./pages/NotFound'),
 }
 const P = Object.fromEntries(Object.entries(loaders).map(([k, l]) => [k, lazy(l)])) as unknown as Record<keyof typeof loaders, LazyExoticComponent<ComponentType>>
@@ -45,6 +46,7 @@ const router = createBrowserRouter([
       { path: '/faq', element: <P.FAQ /> },
       { path: '/contact', element: <P.Contact /> },
       { path: '/book', element: <P.Book /> },
+      { path: '/christmas', element: <P.Christmas /> },
       { path: '*', element: <P.NotFound /> },
     ],
   },

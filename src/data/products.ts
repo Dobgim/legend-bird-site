@@ -1,4 +1,4 @@
-export type Category = 'Live Birds' | 'Eggs' | 'Feed & Seed' | 'Housing' | 'Feeders' | 'Health'
+export type Category = 'Live Birds' | 'Eggs' | 'Feed & Seed' | 'Housing' | 'Feeders' | 'Health' | 'Gifts'
 
 export interface Review { name: string; rating: number; text: string }
 
@@ -27,6 +27,7 @@ export const categories: { name: Category; image: string; blurb: string }[] = [
   { name: 'Housing', image: 'photo-1761839258830-81f87b1c6d62', blurb: 'Coops, aviaries & cages built to last' },
   { name: 'Feeders', image: 'photo-1767341634510-c24bf0deb86c', blurb: 'Feeders & houses for garden birds' },
   { name: 'Health', image: 'photo-1628511360216-2f385a84aace', blurb: 'Vet-approved care kits & supplements' },
+  { name: 'Gifts', image: 'photo-1545608444-f045a6db6133', blurb: 'Gift cards & presents for bird lovers' },
 ]
 
 export const products: Product[] = [
@@ -165,6 +166,14 @@ export const products: Product[] = [
     short: 'Everything for routine checks & first aid.',
     description: 'Put together by our avian vets: wound spray, electrolytes, mite powder, leg-band set and a printed health-check routine.',
     features: ['Vet-assembled', 'Wound spray & electrolytes', 'Mite & lice powder', 'Health-check guide'],
+  },
+  {
+    slug: 'plumora-gift-card', name: 'Plumora Gift Card', category: 'Gifts', price: 50, unit: 'emailed instantly',
+    badge: 'New',
+    images: ['photo-1545608444-f045a6db6133', 'photo-1513885535751-8b9238bd345a', 'photo-1546512347-b93b3f59e231'],
+    short: 'The easiest gift for any bird lover — spend it on birds, feed, coops or vet care.',
+    description: 'A Plumora gift card delivered by email with a personal message. It can be used on anything in the shop, plus our services, and never expires. Add several to your cart for a larger amount.',
+    features: ['Emailed with your message', 'Use on products & services', 'Never expires', 'Perfect last-minute gift'],
   },
 ]
 

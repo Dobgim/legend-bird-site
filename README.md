@@ -20,6 +20,9 @@ Home · About · Services (+ detail pages) · Shop (+ product pages) · Cart · 
 3. **Business details** — phone, email, address and hours in `src/data/site.ts`. Also replace the sample About-page story, team and stats with your real ones.
 4. **Reviews** — add real customer reviews to a product's `reviews` list in `src/data/products.ts`, and real testimonials in `src/data/site.ts`. Stars, the Reviews tab and the testimonial section appear automatically.
 
+## Christmas
+The Christmas design (real Santa hat on the logo and headings, snowfall, Christmas Shop section, /christmas page, menu item, countdown) switches on automatically from 20 November and off after 31 December. Settings, the promo code (MERRYFLOCK, 10%), gift guide and delivery dates live in `src/data/christmas.ts`.
+
 ## Where to edit
 - Daily good-news bar and "Today's pick" (one per weekday): `src/data/daily.ts`
 - Products and shop categories: `src/data/products.ts`
