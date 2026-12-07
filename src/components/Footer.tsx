@@ -4,7 +4,7 @@ import { Mail, MapPin, Phone, Send } from 'lucide-react'
 import { nav, site } from '../data/site'
 import { services } from '../data/content'
 import { Logo } from './Navbar'
-import { Marquee } from './ui'
+import { FacebookIcon, Marquee } from './ui'
 
 export default function Footer() {
   const [sent, setSent] = useState(false)
@@ -29,6 +29,10 @@ export default function Footer() {
             </button>
           </form>
           {sent && <p className="mt-3 text-sm text-leaf">Thanks — you are on the list.</p>}
+          <a href={site.facebook.url} target="_blank" rel="noreferrer" className="mt-6 inline-flex items-center gap-3 rounded-full bg-[#1877F2] py-2.5 pr-5 pl-2.5 text-sm font-semibold text-white transition hover:bg-[#166fe0]">
+            <span className="grid size-8 place-items-center rounded-full bg-white text-[#1877F2]"><FacebookIcon className="size-5" /></span>
+            Follow us on Facebook
+          </a>
         </div>
 
         <div className="lg:col-span-2">
@@ -69,7 +73,7 @@ export default function Footer() {
           <p>© {new Date().getFullYear()} {site.name}. Photography via Unsplash.</p>
           <div className="flex gap-5">
             {site.socials.map((s) => (
-              <a key={s.label} href={s.href} target="_blank" rel="noreferrer" className="transition hover:text-amber">{s.label}</a>
+              <a key={s.label} href={s.href} target="_blank" rel="noreferrer" className="flex items-center gap-2 transition hover:text-amber">{s.label === 'Facebook' && <FacebookIcon className="size-4" />}{s.label}</a>
             ))}
           </div>
         </div>

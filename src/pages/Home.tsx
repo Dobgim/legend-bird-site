@@ -12,7 +12,7 @@ import { categories, getProduct, products } from '../data/products'
 import { useDaily } from '../data/daily'
 import { money } from '../lib/img'
 import { gallery, posts, services, species } from '../data/content'
-import { stats, testimonials } from '../data/site'
+import { site, stats, testimonials } from '../data/site'
 
 const slides = [
   { id: 'photo-1763517174761-ace8f989c797', label: 'Poultry', title: 'Raised with care, from shell to sky.' },
@@ -372,7 +372,10 @@ function GalleryStrip() {
       <div className="container-x">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <Heading eyebrow="Gallery" title="Moments from the farm & the wild." />
-          <Button to="/gallery" variant="ghost">Open the gallery</Button>
+          <div className="flex flex-wrap gap-3">
+            <Button to="/gallery" variant="ghost">Open the gallery</Button>
+            <Button href={site.facebook.url} variant="ghost">More on Facebook</Button>
+          </div>
         </div>
         <div className="mt-14 grid auto-rows-[180px] grid-cols-2 gap-4 sm:auto-rows-[220px] md:grid-cols-4">
           {pics.map((g, i) => (

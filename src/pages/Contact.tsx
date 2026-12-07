@@ -1,7 +1,7 @@
 import { motion } from 'motion/react'
 import { useState } from 'react'
 import { CheckCircle2, Clock, Mail, MapPin, MessageCircle, Phone } from 'lucide-react'
-import { PageHero, Reveal } from '../components/ui'
+import { FacebookIcon, PageHero, Reveal } from '../components/ui'
 import { site } from '../data/site'
 import { sendToOwner } from '../lib/send'
 
@@ -40,6 +40,18 @@ export default function Contact() {
               </Reveal>
             ))}
           </div>
+
+          <Reveal className="mt-5">
+            <a href={site.facebook.url} target="_blank" rel="noreferrer" className="group flex flex-col items-start gap-5 rounded-3xl bg-[#1877F2] p-7 text-white transition hover:bg-[#166fe0] sm:flex-row sm:items-center">
+              <span className="grid size-14 shrink-0 place-items-center rounded-2xl bg-white text-[#1877F2]"><FacebookIcon className="size-8" /></span>
+              <span className="flex-1">
+                <span className="block text-sm text-white/75">Find us on Facebook</span>
+                <span className="h-display block text-2xl">{site.facebook.name}</span>
+                <span className="mt-1 block text-sm text-white/80">See our latest birds, new hatches and updates — and message us directly.</span>
+              </span>
+              <span className="shrink-0 rounded-full bg-white px-6 py-3 text-sm font-semibold text-[#1877F2] transition group-hover:scale-105">Visit our page</span>
+            </a>
+          </Reveal>
 
           <div className="grid-cols-1 mt-16 grid gap-10 lg:grid-cols-[1.3fr_1fr]">
             <Reveal>

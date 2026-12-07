@@ -11,12 +11,10 @@ export const site = {
     { d: 'Saturday', h: '8:00 – 16:00' },
     { d: 'Sunday', h: 'Emergency vet only' },
   ],
-  socials: [
-    { label: 'Instagram', href: 'https://instagram.com' },
-    { label: 'Facebook', href: 'https://facebook.com' },
-    { label: 'YouTube', href: 'https://youtube.com' },
-    { label: 'TikTok', href: 'https://tiktok.com' },
-  ],
+  // Facebook page — new birds and hatches are posted here first
+  facebook: { name: 'Hawaii Game Fowl', url: 'https://www.facebook.com/share/1FJNhvH4RZ/' },
+  // Add more as { label: 'Instagram', href: 'https://instagram.com/yourpage' }
+  socials: [{ label: 'Facebook', href: 'https://www.facebook.com/share/1FJNhvH4RZ/' }],
 }
 
 export const nav = [
